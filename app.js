@@ -990,8 +990,9 @@
       renderSpecs();
       if (nextMode === "villain") prepareCards();
       const landing = flipBtn.getBoundingClientRect();
+      const endY = Math.min(landing.top + landing.height / 2 - innerHeight / 2, innerHeight * 0.65);
       flight.style.setProperty("--flight-end-x", (landing.left + landing.width / 2 - innerWidth / 2) + "px");
-      flight.style.setProperty("--flight-end-y", (landing.top + landing.height / 2 - innerHeight / 2) + "px");
+      flight.style.setProperty("--flight-end-y", endY + "px");
     };
     flight.addEventListener("animationstart", (event) => {
       if (event.target === flight) {
