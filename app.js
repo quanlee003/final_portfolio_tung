@@ -906,19 +906,26 @@
   const coinBeacon = document.querySelector(".coin-beacon");
   // Observe the stationary slot, not the moving coin.
   const coinSlot = coinBeacon.closest(".carousel-bar");
+  const armDrop = () => {
+    dropArmed = true;
+    coinBeacon.style.opacity = "0";
+  };
   let coinDrop = null;
   let dropArmed = true;
   let coinInView = false;
+  armDrop();
   const stopDrop = () => {
     coinDrop?.cancel();
     coinDrop = null;
   };
   const dropCoin = () => {
-    if (!dropArmed || coinInFlight || !coinBeacon.animate) return;
+    if (!dropArmed || coinInFlight) return;
     dropArmed = false;
+    coinBeacon.style.opacity = "1";
+    if (!coinBeacon.animate) return;
     const rect = coinSlot.getBoundingClientRect();
     const height = rect.bottom + 24;
-    const bounce = Math.min(112, height * .15);
+    const bounce = Math.min(96, rect.height * .32, height * .15);
     const frame = (offset, y, easing = "ease-in") => ({
       offset, transform: "translateY(" + y + "px)", easing
     });
@@ -933,21 +940,21 @@
       frame(1, 0)
     ], { duration: 1450 });
   };
-  coinBeacon.addEventListener("focusin", stopDrop);
+  coinBeacon.addEventListener("focusin", () => { stopDrop(); dropArmed = false; coinBeacon.style.opacity = "1"; });
   const syncCoinGlitter = () => {
     coinBeacon.classList.toggle("is-visible", coinInView && !document.hidden);
   };
   new IntersectionObserver(([entry]) => {
     coinInView = entry.isIntersecting;
     syncCoinGlitter();
-    if (coinInView && entry.intersectionRatio >= .01) {
+    if (coinInView && entry.intersectionRatio >= .4) {
       dropCoin();
     } else if (!coinInView) {
       stopDrop();
     }
-  }, { threshold: [0, .01] }).observe(coinSlot);
+  }, { threshold: [0, .4] }).observe(coinSlot);
   new IntersectionObserver(([entry]) => {
-    if (!entry.isIntersecting) dropArmed = true;
+    if (!entry.isIntersecting) armDrop();
   }).observe(document.querySelector(".book-footer"));
   document.addEventListener("visibilitychange", syncCoinGlitter);
 
@@ -1027,6 +1034,7 @@
       renderHero();
       renderTranslations();
       renderSpecs();
+      resetSectionRise();
       if (nextMode === "villain") prepareCards();
       const landing = flipBtn.getBoundingClientRect();
       const endY = Math.min(landing.top + landing.height / 2 - innerHeight / 2, innerHeight * 0.65);
@@ -1187,27 +1195,35 @@
   buildCarousel();
   initCarouselEvents();
   renderAll();
-  // Each section rises as one beat when its heading reaches the reveal line.
-  const riseGroups = [
-    ["#specs .about-story .section-title", "#specs .about-story, #specs .about-photo, #specs .about-details"],
-    ["#work .section-title", "#work .section-head, #work .film-card"],
-    ["#reels .section-title", "#reels .section-head, #reels .reel-card, #reel-status, #reel-poster"],
-    ["#npc-title", "#npc-lab .npc-layout"],
-    ["#book .footer-title", "#book .footer-grid > :first-child, #book .footer-visual img, #book .footer-bottom"]
-  ].map(([heading, targets]) => ({
-    heading: document.querySelector(heading),
-    targets: [...document.querySelectorAll(targets)]
-  }));
-  riseGroups.forEach(group => group.targets.forEach(el => el.classList.add("reveal-rise")));
-  const riseObserver = new IntersectionObserver((entries, observer) => {
-    entries.forEach(entry => {
-      if (!entry.isIntersecting) return;
-      const group = riseGroups.find(item => item.heading === entry.target);
-      group?.targets.forEach(el => el.classList.add("is-visible"));
-      observer.unobserve(entry.target);
-    });
-  }, { threshold: 0, rootMargin: "0px 0px -20% 0px" });
-  riseGroups.forEach(group => { if (group.heading) riseObserver.observe(group.heading); });
+  let riseObserver;
+  function resetSectionRise() {
+    riseObserver?.disconnect();
+    // Each section rises as one beat when its heading reaches the reveal line.
+    const riseGroups = [
+      ["#specs .about-story .section-title", "#specs .about-story, #specs .about-photo, #specs .about-details"],
+      ["#work .section-title", "#work .section-head, #work .film-card"],
+      ["#reels .section-title", "#reels .section-head, #reels .reel-card, #reel-status, #reel-poster"],
+      ["#npc-title", "#npc-lab .npc-layout"],
+      ["#book .footer-title", "#book .footer-grid > :first-child, #book .footer-visual img, #book .footer-bottom"]
+    ].map(([heading, targets]) => ({
+      heading: document.querySelector(heading),
+      targets: [...document.querySelectorAll(targets)]
+    }));
+    riseGroups.forEach(group => group.targets.forEach(el => {
+      el.classList.toggle("reveal-rise", !!group.heading);
+      el.classList.remove("is-visible");
+    }));
+    riseObserver = new IntersectionObserver((entries, observer) => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        const group = riseGroups.find(item => item.heading === entry.target);
+        group?.targets.forEach(el => el.classList.add("is-visible"));
+        observer.unobserve(entry.target);
+      });
+    }, { threshold: 0, rootMargin: "0px 0px -20% 0px" });
+    riseGroups.forEach(group => { if (group.heading) riseObserver.observe(group.heading); });
+  }
+  resetSectionRise();
   updateActiveNavDot();
   startCarouselLoop();
   window.addEventListener("load", () => {
