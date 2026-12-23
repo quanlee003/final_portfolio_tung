@@ -423,7 +423,8 @@
     portrait.hidden = !isComedy;
     portrait.alt = t(DATA.heroPhotoSources.comedy.label);
     byId("hero-carousel").hidden = isComedy;
-    document.querySelector(".coin-prompt").hidden = !isComedy;
+    const coinPrompt = document.querySelector(".coin-prompt");
+    if (coinPrompt) coinPrompt.hidden = !isComedy;
     carousel.slides.forEach((card, i) => {
       setHeroPhotoSide(card, HERO_FRAMES[i], card.classList.contains("is-face-down"));
       card.querySelector(".car-back-concept").textContent = t(DATA.modes.villain.badge);
