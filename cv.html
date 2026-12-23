@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#760031">
+  <title>CV Diễn viên — Trần Hoàng Tùng</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="cv.css?v=filmography-cv-20261215">
+  <script defer src="data.js?v=remove-kid-20261216"></script>
+  <script defer src="cv.js?v=filmography-cv-20261215"></script>
+</head>
+<body>
+  <nav class="toolbar" aria-label="CV controls">
+    <a id="cv-back" href="index.html">← Portfolio</a>
+    <div class="toolbar-actions">
+      <button class="lang-toggle" id="cv-lang" type="button" aria-label="Chuyển sang tiếng Anh">
+        <span class="active" data-lang="vi">VI</span><span class="sep">/</span><span data-lang="en">EN</span>
+      </button>
+      <button class="print-button" id="cv-print" type="button">In / Lưu PDF</button>
+    </div>
+  </nav>
+
+  <main class="sheet">
+    <header class="cv-hero">
+      <div class="hero-copy">
+        <p class="cv-overline" id="cv-overline">DIỄN VIÊN ĐIỆN ẢNH / HÀ NỘI · 2026</p>
+        <div class="cv-name">
+          <span aria-hidden="true">TRẦN HOÀNG</span>
+          <h1 aria-label="Trần Hoàng Tùng">TÙNG</h1>
+        </div>
+        <p class="cv-tagline" id="cv-tagline"></p>
+        <span class="cv-available" id="cv-available">● SẴN SÀNG ON-SET</span>
+      </div>
+      <div class="cv-portrait">
+        <img src="assets/photos/resume-photo.jpg" alt="Ảnh diễn viên Trần Hoàng Tùng" width="1800" height="1200">
+      </div>
+    </header>
+
+    <div class="sheet-body">
+      <section class="cv-section" aria-labelledby="h-snapshot">
+        <div class="section-heading">
+          <h2 id="h-snapshot">THÔNG SỐ CASTING</h2>
+          <span id="cv-base">HÀ NỘI · VIỆT NAM</span>
+        </div>
+        <div class="stat-grid" id="cv-stats"></div>
+      </section>
+
+      <section class="cv-section" aria-labelledby="h-films">
+        <div class="section-heading">
+          <h2 id="h-films">5 VAI DIỄN.</h2>
+          <span id="cv-film-type">PHIM NGẮN · 2026</span>
+        </div>
+        <div class="credit-list" id="cv-films"></div>
+      </section>
+
+      <div class="cv-bottom">
+        <section class="cv-section" aria-labelledby="h-lang">
+          <div class="section-heading"><h2 id="h-lang">CHẤT GIỌNG</h2></div>
+          <ul class="cv-langs" id="cv-langs"></ul>
+        </section>
+        <section class="cv-section" aria-labelledby="h-skills">
+          <div class="section-heading"><h2 id="h-skills">NGOÀI KHUNG HÌNH</h2></div>
+          <p class="skill-line"><strong id="l-sports">Thể thao &amp; vận động</strong><span id="cv-sports"></span></p>
+          <p class="skill-line"><strong id="l-creative">YouTube Stupid Stuff</strong><span id="cv-creative"></span></p>
+        </section>
+      </div>
+    </div>
+
+    <footer class="cv-contact">
+      <p class="cv-contact-call" id="cv-contact-call">BOOK TÙNG CHO CẢNH TIẾP THEO →</p>
+      <div class="cv-contact-links">
+        <a id="cv-phone" href="tel:+84964786607">0964 786 607</a>
+        <a id="cv-email" href="mailto:tranhoangtung1809@gmail.com">tranhoangtung1809@gmail.com</a>
+        <a id="cv-facebook" href="https://www.facebook.com/notreallytung/">@notreallytung</a>
+      </div>
+    </footer>
+  </main>
+</body>
+</html>

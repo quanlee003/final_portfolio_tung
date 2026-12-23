@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 60" preserveAspectRatio="none">
+  <defs>
+    <clipPath id="inside">
+      <path d="M19 14 Q17 14 17 19 L17 47 Q18 51 22 51 H159 Q164 50 164 46 L164 19 Q164 15 160 14 Z"/>
+    </clipPath>
+  </defs>
+
+  <path d="M19 14 Q17 14 17 19 L17 47 Q18 51 22 51 H159 Q164 50 164 46 L164 19 Q164 15 160 14 Z" fill="#206f92" stroke="#9aeafd" stroke-width="2"/>
+  <g clip-path="url(#inside)">
+    <path d="M29 17 52 17 31 50 21 50z" fill="#c2f6ff" opacity=".18"/>
+    <path d="M58 14 70 14 51 51 42 51z" fill="#e9fdff" opacity=".18"/>
+    <path d="M113 14 125 14 105 51 94 51z" fill="#d8f9ff" opacity=".13"/>
+    <path d="M145 14 157 14 136 51 126 51z" fill="#d8f9ff" opacity=".2"/>
+    <path d="M19 45 Q90 40 162 45 L162 53 H19z" fill="#0b4265" opacity=".26"/>
+  </g>
+
+  <path d="M7 23 Q5 15 13 12 Q17 5 25 7 Q31 1 38 7 Q47 2 56 8 Q69 3 79 8 Q91 4 103 7 Q115 2 123 7 Q135 3 144 8 Q158 4 166 11 Q175 10 174 21 Q173 26 168 25 Q168 36 163 36 Q159 36 160 28 L158 19 Q153 15 146 17 Q131 13 120 17 Q108 13 94 17 Q80 13 69 17 Q56 14 44 18 Q32 15 24 20 Q22 29 15 29 Q8 28 7 23 Z" fill="#f4fdff" stroke="#b6e6f3" stroke-width=".9"/>
+  <path d="M26 13 Q60 10 88 13 Q123 11 153 15" fill="none" stroke="#fff" stroke-width="2" opacity=".75"/>
+  <path d="M11 47 Q16 42 21 46 Q31 45 36 51 Q43 52 49 56 Q42 59 30 57 Q19 60 8 56 Q4 54 11 47 Z" fill="#f4fdff" stroke="#b6e6f3" stroke-width=".8"/>
+  <path d="M140 54 Q148 49 155 52 Q163 45 169 50 Q174 52 178 58 Q170 60 160 57 Q150 60 140 57 Z" fill="#f4fdff" stroke="#b6e6f3" stroke-width=".8"/>
+  <path d="M65 52 Q86 49 108 52 Q114 55 104 56 H71 Q61 55 65 52 Z" fill="#e5f9ff" opacity=".85"/>
+</svg>
