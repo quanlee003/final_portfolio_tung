@@ -1611,7 +1611,15 @@ a.npc-card:focus-visible .npc-tag {
   .reel-poster-frame { inset: 12px; }
   .reel-poster-title { max-width: 85%; }
 }
-.reels-grid:has(.reel-card[hidden]) { grid-template-columns: 1fr; }
+.reels-grid:has(.reel-card[hidden]) {
+  grid-template-columns: minmax(0, 1fr);
+  width: 100%;
+  max-width: 820px;
+  max-width: min(820px, 92svh);
+  margin-inline: auto;
+}
+
+.reel-screen video { min-width: 0; min-height: 0; object-fit: contain; }
 
 .reels-grid {
   display: grid;
