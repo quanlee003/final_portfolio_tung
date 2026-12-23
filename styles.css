@@ -1188,15 +1188,15 @@ html[data-mode="villain"] .eyebrow {
   place-items: center;
   padding: 0;
   transform: translateY(-50%);
-  border: 1px solid var(--border-strong);
-  border-radius: 50%;
-  background: var(--overlay-bg);
-  color: var(--overlay-ink);
+  border: 0;
+  background: transparent;
+  color: #fff;
+  text-shadow: 0 1px 4px #000, 0 0 2px #000;
   font-family: var(--font-mono);
   font-size: 25px;
   line-height: 1;
   cursor: pointer;
-  transition: background 0.2s ease, color 0.2s ease;
+  transition: transform 0.2s ease;
 }
 
 .film-arrow--prev { left: 12px; }
@@ -1204,8 +1204,7 @@ html[data-mode="villain"] .eyebrow {
 
 .film-arrow:hover,
 .film-arrow:focus-visible {
-  background: var(--accent);
-  color: var(--accent-ink);
+  transform: translateY(-50%) scale(1.12);
 }
 
 .film-arrow:focus-visible {
