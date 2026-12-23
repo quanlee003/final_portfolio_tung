@@ -96,8 +96,8 @@
         const ryTop = (cyTop - sq / 2).toFixed(1);
         const ryBot = (cyBot - sq / 2).toFixed(1);
 
-        sprockets += `<rect x="${rx}" y="${ryTop}" width="${sq}" height="${sq}" rx="1.6" fill="#FAF5EC" opacity="0.92" transform="rotate(${topAngle.toFixed(2)} ${x.toFixed(1)} ${cyTop.toFixed(1)})"/>`;
-        sprockets += `<rect x="${rx}" y="${ryBot}" width="${sq}" height="${sq}" rx="1.6" fill="#FAF5EC" opacity="0.92" transform="rotate(${botAngle.toFixed(2)} ${x.toFixed(1)} ${cyBot.toFixed(1)})"/>`;
+        sprockets += `<rect x="${rx}" y="${ryTop}" width="${sq}" height="${sq}" rx="1.6" fill="#EAEAE6" opacity="0.9" transform="rotate(${topAngle.toFixed(2)} ${x.toFixed(1)} ${cyTop.toFixed(1)})"/>`;
+        sprockets += `<rect x="${rx}" y="${ryBot}" width="${sq}" height="${sq}" rx="1.6" fill="#EAEAE6" opacity="0.9" transform="rotate(${botAngle.toFixed(2)} ${x.toFixed(1)} ${cyBot.toFixed(1)})"/>`;
       }
 
       const topRailPath = `M 0,0 Q ${W / 2},${ctrlDip} ${W},0 L ${W},${topInnerY0} Q ${W / 2},${topInnerY1} 0,${topInnerY0} Z`;
@@ -106,10 +106,10 @@
 
       svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
       svg.innerHTML = `
-        <path d="${topRailPath}" fill="#14020A"/>
-        <path d="${botRailPath}" fill="#14020A"/>
-        <rect x="0" y="0" width="${sideCap}" height="${H}" fill="#14020A"/>
-        <rect x="${W - sideCap}" y="0" width="${sideCap}" height="${H}" fill="#14020A"/>
+        <path d="${topRailPath}" fill="#050506"/>
+        <path d="${botRailPath}" fill="#050506"/>
+        <rect x="0" y="0" width="${sideCap}" height="${H}" fill="#050506"/>
+        <rect x="${W - sideCap}" y="0" width="${sideCap}" height="${H}" fill="#050506"/>
         ${sprockets}
       `;
     }
@@ -416,7 +416,7 @@
     document.documentElement.dataset.mode = state.mode;
     byId("npc-lab").hidden = state.mode !== "comedy";
     const themeMeta = document.querySelector('meta[name="theme-color"]');
-    if (themeMeta) themeMeta.content = state.mode === "comedy" ? "#D51C39" : "#760031";
+    if (themeMeta) themeMeta.content = state.mode === "comedy" ? "#F7F7F5" : "#0A0A0B";
 
     byId("hero-kicker").textContent = ui.heroKicker;
     const portrait = byId("hero-portrait");
@@ -923,7 +923,7 @@
     const backdrop = document.createElement("div");
     backdrop.className = "coin-flight-backdrop";
     backdrop.setAttribute("aria-hidden", "true");
-    backdrop.style.setProperty("--coin-wipe-color", nextMode === "villain" ? "#760031" : "#FEEC41");
+    backdrop.style.setProperty("--coin-wipe-color", nextMode === "villain" ? "#0A0A0B" : "#F7F7F5");
     const flight = document.createElement("div");
     flight.className = "coin-flip-btn coin-flight";
     flight.setAttribute("aria-hidden", "true");
