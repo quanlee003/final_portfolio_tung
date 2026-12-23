@@ -935,6 +935,15 @@ html[data-mode="villain"] .coin-lightning {
 }
 .coin-face svg { position: relative; width: 100%; height: 100%; z-index: 1; }
 .coin-face .stamp { fill: var(--relief); stroke: var(--shade); stroke-width: 1.3; }
+html[data-mode="comedy"]:not(.coin-is-flying) .coin-beacon.is-visible .coin-back g[fill-rule="evenodd"] > path {
+  animation: mask-laugh 4.6s ease-in-out 1.5s infinite;
+}
+@keyframes mask-laugh {
+  0%, 48%, 100% { d: path("M60 64 Q100 76 140 64 C139 110 128 134 100 145 C72 134 61 110 60 64Z M70 87 Q81 76 94 94 Q78 100 70 87Z M130 87 Q119 76 106 94 Q122 100 130 87Z M78 111 Q100 121 122 111 Q100 150 78 111Z"); }
+  16%, 83% { d: path("M60 64 Q100 76 140 64 C139 110 128 134 100 145 C72 134 61 110 60 64Z M70 87 Q81 76 94 94 Q78 100 70 87Z M130 87 Q119 76 106 94 Q122 100 130 87Z M82 114 Q100 127 118 114 Q100 135 82 114Z"); }
+  32%, 62% { d: path("M60 64 Q100 76 140 64 C139 110 128 134 100 145 C72 134 61 110 60 64Z M70 87 Q81 76 94 94 Q78 100 70 87Z M130 87 Q119 76 106 94 Q122 100 130 87Z M76 109 Q100 117 124 109 Q100 158 76 109Z"); }
+  73% { d: path("M60 64 Q100 76 140 64 C139 110 128 134 100 145 C72 134 61 110 60 64Z M70 87 Q81 76 94 94 Q78 100 70 87Z M130 87 Q119 76 106 94 Q122 100 130 87Z M79 112 Q100 123 121 112 Q100 144 79 112Z"); }
+}
 .coin-beacon .coin-sparkles, html[data-mode="villain"] .coin-beacon .coin-lightning { display: none; }
 .coin-beacon::before {
   inset: -15%;
