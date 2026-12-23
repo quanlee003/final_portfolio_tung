@@ -904,18 +904,56 @@
   let coinInFlight = false;
 
   const coinBeacon = document.querySelector(".coin-beacon");
+  // Observe the stationary slot, not the moving coin.
+  const coinSlot = coinBeacon.closest(".carousel-bar");
+  let coinDrop = null;
+  let dropArmed = true;
   let coinInView = false;
+  const stopDrop = () => {
+    coinDrop?.cancel();
+    coinDrop = null;
+  };
+  const dropCoin = () => {
+    if (!dropArmed || coinInFlight || !coinBeacon.animate) return;
+    dropArmed = false;
+    const rect = coinSlot.getBoundingClientRect();
+    const height = rect.bottom + 24;
+    const bounce = Math.min(112, height * .15);
+    const frame = (offset, y, easing = "ease-in") => ({
+      offset, transform: "translateY(" + y + "px)", easing
+    });
+    coinDrop = coinBeacon.animate([
+      frame(0, -height, "cubic-bezier(.42,0,.8,.55)"),
+      frame(.44, 0, "ease-out"),
+      frame(.59, -bounce),
+      frame(.74, 0, "ease-out"),
+      frame(.825, -bounce * .32),
+      frame(.91, 0, "ease-out"),
+      frame(.955, -bounce * .08),
+      frame(1, 0)
+    ], { duration: 1450 });
+  };
+  coinBeacon.addEventListener("focusin", stopDrop);
   const syncCoinGlitter = () => {
     coinBeacon.classList.toggle("is-visible", coinInView && !document.hidden);
   };
   new IntersectionObserver(([entry]) => {
     coinInView = entry.isIntersecting;
     syncCoinGlitter();
-  }).observe(coinBeacon);
+    if (coinInView && entry.intersectionRatio >= .5) {
+      dropCoin();
+    } else if (!coinInView) {
+      stopDrop();
+    }
+  }, { threshold: [0, .5] }).observe(coinSlot);
+  new IntersectionObserver(([entry]) => {
+    if (!entry.isIntersecting) dropArmed = true;
+  }).observe(document.querySelector(".book-footer"));
   document.addEventListener("visibilitychange", syncCoinGlitter);
 
   byId("flip-mode-btn").addEventListener("click", () => {
     if (coinInFlight) return;
+    stopDrop();
 
     const flipBtn = byId("flip-mode-btn");
     const coinInner = byId("coin-inner");
@@ -1155,7 +1193,7 @@
     ["#work .section-title", "#work .section-head, #work .film-card"],
     ["#reels .section-title", "#reels .section-head, #reels .reel-card, #reel-status, #reel-poster"],
     ["#npc-title", "#npc-lab .npc-layout"],
-    ["#book .footer-title", "#book .footer-grid, #book .coin-interlude, #book .footer-bottom"]
+    ["#book .footer-title", "#book .footer-grid, #book .footer-bottom"]
   ].map(([heading, targets]) => ({
     heading: document.querySelector(heading),
     targets: [...document.querySelectorAll(targets)]
