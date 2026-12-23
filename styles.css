@@ -1843,7 +1843,3 @@ html[data-mode="comedy"] .specs-section { box-shadow: 0 -52px 0 0 var(--bg); }
 .reveal-rise { opacity: 0; transform: translateY(76px); transition: opacity .5s ease-in-out, transform .5s ease-in-out; }
 .reveal-rise.is-visible { opacity: 1; transform: none; }
 .film-card.reveal-rise.is-visible:hover { transform: translateY(-4px); }
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  .reveal-rise { opacity: 1; transform: none; transition: none; }
-}

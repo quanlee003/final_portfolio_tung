@@ -1154,7 +1154,7 @@
     ["#work .section-title", "#work .section-head, #work .film-card"],
     ["#reels .section-title", "#reels .section-head, #reels .reel-card, #reel-status, #reel-poster"],
     ["#npc-title", "#npc-lab .npc-layout"],
-    ["#book .footer-title", "#book .footer-grid, #book .footer-bottom"]
+    ["#book .footer-title", "#book .footer-grid, #book .coin-interlude, #book .footer-bottom"]
   ].map(([heading, targets]) => ({
     heading: document.querySelector(heading),
     targets: [...document.querySelectorAll(targets)]
