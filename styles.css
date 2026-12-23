@@ -1614,9 +1614,11 @@ a.npc-card:focus-visible .npc-tag {
 .reels-grid:has(.reel-card[hidden]) {
   grid-template-columns: minmax(0, 1fr);
   width: 100%;
-  max-width: 820px;
-  max-width: min(820px, 92svh);
+  max-width: 80vw;
   margin-inline: auto;
+}
+@media (max-width: 760px) {
+  .reels-grid:has(.reel-card[hidden]) { max-width: 100%; }
 }
 
 .reel-screen video { min-width: 0; min-height: 0; object-fit: contain; }
