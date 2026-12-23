@@ -3,7 +3,7 @@
 
 window.PORTFOLIO_DATA = {
   media: {
-    showreelUrl: "assets/video/tung-showreel-2026.mp4", // e.g. "assets/video/showreel.mp4" or "https://www.youtube.com/embed/..."
+    showreelUrl: "assets/video/tung-showreel-v2.mp4", // e.g. "assets/video/showreel.mp4" or "https://www.youtube.com/embed/..."
     selfTapeUrl: "", // e.g. "assets/video/intro.mp4"
     castingModeHideEmptyVideo: true // Set true when sending final link if no reel is attached yet
   },
