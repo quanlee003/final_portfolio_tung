@@ -940,12 +940,12 @@
   new IntersectionObserver(([entry]) => {
     coinInView = entry.isIntersecting;
     syncCoinGlitter();
-    if (coinInView && entry.intersectionRatio >= .5) {
+    if (coinInView && entry.intersectionRatio >= .01) {
       dropCoin();
     } else if (!coinInView) {
       stopDrop();
     }
-  }, { threshold: [0, .5] }).observe(coinSlot);
+  }, { threshold: [0, .01] }).observe(coinSlot);
   new IntersectionObserver(([entry]) => {
     if (!entry.isIntersecting) dropArmed = true;
   }).observe(document.querySelector(".book-footer"));
@@ -1193,7 +1193,7 @@
     ["#work .section-title", "#work .section-head, #work .film-card"],
     ["#reels .section-title", "#reels .section-head, #reels .reel-card, #reel-status, #reel-poster"],
     ["#npc-title", "#npc-lab .npc-layout"],
-    ["#book .footer-title", "#book .footer-grid, #book .footer-bottom"]
+    ["#book .footer-title", "#book .footer-grid > :first-child, #book .footer-visual img, #book .footer-bottom"]
   ].map(([heading, targets]) => ({
     heading: document.querySelector(heading),
     targets: [...document.querySelectorAll(targets)]

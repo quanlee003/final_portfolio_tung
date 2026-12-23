@@ -1616,18 +1616,19 @@ html[data-mode="villain"] .cta-cv {
   filter: grayscale(100%) contrast(210%) brightness(92%);
 }
 
-.halftone-tag {
+.book-footer .halftone-card {
+  overflow: visible;
+  container-type: inline-size;
+}
+.halftone-card img { border-radius: inherit; }
+.halftone-card .coin-interlude {
   position: absolute;
-  bottom: 14px;
-  left: 14px;
-  background: var(--accent);
-  color: var(--accent-ink);
-  font-family: var(--font-display);
-  font-weight: 600;
-  font-size: 26px;
-  letter-spacing: 0.04em;
-  padding: 5px 14px;
-  line-height: 1;
+  left: 6%;
+  bottom: 5%;
+  margin: 0;
+}
+.halftone-card .carousel-bar .coin-beacon {
+  --coin-size: clamp(48px, 17cqw, 68px);
 }
 
 .footer-bottom {
@@ -1833,7 +1834,6 @@ html[data-mode="comedy"] .specs-section { box-shadow: 0 -52px 0 0 var(--bg); }
 @media (max-width: 760px) {
   html[data-mode="comedy"] .hero,
   html[data-mode="comedy"] .hero-stage { min-height: 0; }
-  .coin-interlude { margin-top: 20px; padding: 0; }
   html[data-mode="comedy"] .specs-section { box-shadow: none; }
   html[data-mode="comedy"] .giant-name { top: calc(var(--mobile-header-height) + 18px); }
   html[data-mode="comedy"] .hero-stage::before { height: calc(var(--poster-height) + var(--mobile-header-height) + 18px); }
