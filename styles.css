@@ -1624,8 +1624,8 @@ html[data-mode="villain"] .cta-cv {
 .halftone-card .coin-interlude {
   position: absolute;
   left: 50%;
-  top: 50%;
-  transform: translate(-50%, -50%);
+  bottom: 5%;
+  transform: translateX(-50%);
   margin: 0;
 }
 .halftone-card .carousel-bar .coin-beacon {
