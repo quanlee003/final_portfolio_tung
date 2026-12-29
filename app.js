@@ -911,7 +911,8 @@
   // Observe the stationary slot, not the moving coin.
   const coinSlot = coinBeacon.closest(".carousel-bar");
   let coinDrop = null;
-  let dropArmed = true;
+  const droppedModes = new Set();
+  let dropReady = false;
   let coinInView = false;
   coinBeacon.style.opacity = "0";
   const stopDrop = () => {
@@ -919,8 +920,8 @@
     coinDrop = null;
   };
   const dropCoin = () => {
-    if (!dropArmed || coinInFlight) return;
-    dropArmed = false;
+    if (droppedModes.has(state.mode) || coinInFlight) return;
+    droppedModes.add(state.mode);
     coinBeacon.style.opacity = "1";
     if (!coinBeacon.animate) return;
     const rect = coinSlot.getBoundingClientRect();
@@ -940,14 +941,15 @@
       frame(1, 0)
     ], { duration: 1450 });
   };
-  coinBeacon.addEventListener("focusin", () => { stopDrop(); dropArmed = false; coinBeacon.style.opacity = "1"; });
+  coinBeacon.addEventListener("focusin", () => { stopDrop(); droppedModes.add(state.mode); coinBeacon.style.opacity = "1"; });
   const syncCoinGlitter = () => {
     coinBeacon.classList.toggle("is-visible", coinInView && !document.hidden);
   };
   new IntersectionObserver(([entry]) => {
     coinInView = entry.isIntersecting;
     syncCoinGlitter();
-    if (coinInView && entry.intersectionRatio >= .4) {
+    dropReady = coinInView && entry.intersectionRatio >= .4;
+    if (dropReady) {
       dropCoin();
     } else if (!coinInView) {
       stopDrop();
@@ -1028,6 +1030,7 @@
       themeChanged = true;
       window.scrollTo({ top: 0, behavior: "instant" });
       state.mode = nextMode;
+      coinBeacon.style.opacity = droppedModes.has(nextMode) ? "1" : "0";
       renderHero();
       renderTranslations();
       renderSpecs();
@@ -1065,6 +1068,7 @@
       flipBtn.style.visibility = "";
       window.requestAnimationFrame(() => { coinInner.style.transition = ""; });
       coinInFlight = false;
+      if (dropReady && coinSlot.getBoundingClientRect().top < innerHeight) dropCoin();
       if (nextMode === "villain") revealCards();
     };
     document.addEventListener("keydown", onEscape);
