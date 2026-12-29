@@ -313,7 +313,7 @@
       const back = card.querySelector(".car-photo-back");
       const front = card.querySelector(".car-photo-front");
       const angle = deg => `perspective(1050px) rotateY(${deg}deg)`;
-      const options = { duration: 1000, fill: "both", easing: "cubic-bezier(.42,0,.58,1)" };
+      const options = { duration: 850, fill: "both", easing: "cubic-bezier(.42,0,.58,1)" };
       const animations = [
         back.animate([
           { transform: angle(0), opacity: 1 },
@@ -339,9 +339,9 @@
           if (reveal !== sequence) return;
           sequence.nextIndex += 1;
           goToSlideIndex(sequence.nextIndex);
-          sequence.timers.push(window.setTimeout(() => flipNext(step + 1), 650));
-        }, 1000));
-      }, 1000);
+          sequence.timers.push(window.setTimeout(() => flipNext(step + 1), 550));
+        }, 800));
+      }, 850);
       sequence.timers.push(endTimer);
     };
     flipNext(0);
@@ -441,7 +441,7 @@
     const grid = byId("films-grid");
     const ui = DATA.ui[state.lang];
 
-    const cards = DATA.films.map((film) => {
+    const cards = DATA.films.filter(film => film.mode === state.mode).map((film) => {
       const card = document.createElement("article");
       card.className = "film-card";
       if (film.frames.length === 0) card.classList.add("film-card--text-only");
@@ -626,6 +626,7 @@
       const facts = document.createElement("dl");
       facts.className = "film-facts";
       for (const [label, value] of [[state.lang === "vi" ? "Năm" : "Year", film.year], [ui.director, film.director ? t(film.director) : ui.directorPending], ...(film.production ? [[ui.production, t(film.production)]] : [])]) {
+        if (!value || (label === ui.director && !film.director)) continue;
         const item = document.createElement("div");
         const term = document.createElement("dt");
         const detail = document.createElement("dd");
@@ -634,7 +635,8 @@
         item.append(term, detail);
         facts.append(item);
       }
-      body.append(header, facts);
+      body.append(header);
+      if (facts.childElementCount) body.append(facts);
       if (t(film.billing)) body.append(billing);
       if (t(film.logline)) body.append(logline);
       if (film.watchUrl) {
@@ -645,11 +647,6 @@
         link.rel = "noopener noreferrer";
         link.textContent = ui.watchFilm + " ↗";
         body.append(link);
-      } else {
-        const pending = document.createElement("span");
-        pending.className = "film-link-pending";
-        pending.textContent = ui.watchPending;
-        body.append(pending);
       }
 
       if (film.frames.length > 0) {
@@ -800,7 +797,6 @@
     const lab = DATA.npcLab;
     byId("npc-eyebrow").textContent = t(lab.eyebrow);
     byId("npc-title").textContent = t(lab.title);
-    byId("npc-desc").textContent = t(lab.desc);
 
     byId("npc-board").replaceChildren(
       ...lab.items.map((item) => {
@@ -882,7 +878,14 @@
     });
     const punchline = byId("about-villain-punchline");
     punchline.hidden = state.mode !== "villain";
-    punchline.textContent = state.lang === "vi" ? "HAHAHHAHAHAHA" : "NOTHING TO KNOW";
+    const laugh = "MOAHEHEHEHHEHEHEHEHE";
+    punchline.setAttribute("aria-label", laugh);
+    punchline.replaceChildren(...Array.from(laugh, letter => {
+      const glyph = document.createElement("span");
+      glyph.textContent = letter;
+      glyph.setAttribute("aria-hidden", "true");
+      return glyph;
+    }));
     byId("specs").querySelectorAll('.about-story [data-i18n="aboutStart"], .about-story [data-i18n="aboutRoles"]').forEach((paragraph) => {
       paragraph.hidden = state.mode === "villain";
     });
@@ -907,14 +910,10 @@
   const coinBeacon = document.querySelector(".coin-beacon");
   // Observe the stationary slot, not the moving coin.
   const coinSlot = coinBeacon.closest(".carousel-bar");
-  const armDrop = () => {
-    dropArmed = true;
-    coinBeacon.style.opacity = "0";
-  };
   let coinDrop = null;
   let dropArmed = true;
   let coinInView = false;
-  armDrop();
+  coinBeacon.style.opacity = "0";
   const stopDrop = () => {
     coinDrop?.cancel();
     coinDrop = null;
@@ -954,9 +953,6 @@
       stopDrop();
     }
   }, { threshold: [0, .4] }).observe(coinSlot);
-  new IntersectionObserver(([entry]) => {
-    if (!entry.isIntersecting) armDrop();
-  }).observe(document.querySelector(".book-footer"));
   document.addEventListener("visibilitychange", syncCoinGlitter);
 
   byId("flip-mode-btn").addEventListener("click", () => {
@@ -1035,6 +1031,7 @@
       renderHero();
       renderTranslations();
       renderSpecs();
+      renderFilms();
       resetSectionRise();
       if (nextMode === "villain") prepareCards();
       const landing = flipBtn.getBoundingClientRect();
@@ -1205,7 +1202,6 @@
       ["#work .section-title", "#work .section-head, #work .film-card"],
       ["#reels .section-title", "#reels .section-head, #reels .reel-card, #reel-status, #reel-poster"],
       ["#npc-title", "#npc-lab .npc-layout"],
-      ["#book .footer-title", "#book .footer-grid > :first-child, #book .footer-visual img, #book .footer-bottom"]
     ].map(([heading, targets]) => ({
       heading: document.querySelector(heading),
       targets: [...document.querySelectorAll(targets)]

@@ -2012,3 +2012,16 @@ html[data-mode="comedy"] .specs-section { box-shadow: 0 -52px 0 0 var(--bg); }
 .reveal-rise { opacity: 0; transform: translateY(76px); transition: opacity .5s ease-in-out, transform .5s ease-in-out; }
 .reveal-rise.is-visible { opacity: 1; transform: none; }
 .film-card.reveal-rise.is-visible:hover { transform: translateY(-4px); }
+
+.about-story .about-villain-punchline {
+  font-size: clamp(17px, 2.75vw, 46px);
+  letter-spacing: -.04em;
+  line-height: 1.5;
+  transform: rotate(-3deg);
+}
+.about-villain-punchline span { display: inline-block; }
+.about-villain-punchline span:nth-child(3n) { transform: translateY(-.13em) rotate(10deg); }
+.about-villain-punchline span:nth-child(3n+1) { transform: translateY(.08em) rotate(-9deg) scale(.88); }
+.about-villain-punchline span:nth-child(5n) { transform: rotate(7deg) scale(1.12); }
+#reels .section-title { max-width: 25ch; text-wrap: balance; }
+.npc-card:last-child:nth-child(odd) { grid-column: 1 / -1; }

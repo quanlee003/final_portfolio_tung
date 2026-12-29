@@ -52,18 +52,18 @@ window.PORTFOLIO_DATA = {
   // Add one object per screen credit. Empty director/watchUrl fields stay ready for later updates.
   films: [
     {
-      id: "giuong",
+      id: "giuong", mode: "villain",
       year: "2026",
       title: { vi: "Giường", en: "Giường" },
       role: { vi: "Phèo", en: "Phèo" },
       billing: { vi: "Vai chính", en: "Lead" },
       typeTag: { vi: "Phim ngắn", en: "Short film" },
-      logline: { vi: "Phèo là bản ngã tối trỗi dậy khi con người lạc lối. Tùng đảm nhận vai chính, thể hiện cuộc giằng co ấy qua nhân vật.", en: "\"Phèo\" is the darker self that emerges when a person loses their way." },
+      logline: {"vi":"Phèo là bản ngã tối trỗi dậy khi con người lạc lối.","en":"Phèo is the darker self that emerges when a person loses their way."},
       director: "Long Cao", production: "", watchUrl: "",
       frames: []
     },
     {
-      id: "banh-khuc-nong",
+      id: "banh-khuc-nong", mode: "comedy",
       year: "2026",
       title: { vi: "Bánh Khúc Nóng", en: "Hot Sticky Rice Cake (Bánh Khúc Nóng)" },
       role: { vi: "Hòa", en: "Hòa" },
@@ -79,13 +79,13 @@ window.PORTFOLIO_DATA = {
       ]
     },
     {
-      id: "tron-tim",
+      id: "tron-tim", mode: "comedy",
       year: "2026",
       title: { vi: "Trốn tìm", en: "Hide & Seek (Trốn tìm)" },
       role: { vi: "Xe ôm", en: "Motorbike taxi driver" },
       billing: { vi: "Vai phụ", en: "Supporting" },
       typeTag: {"vi": "Hài", "en": "Comedy"},
-      logline: {"vi": "Trong một cuộc cãi vã giữa phố, Tùng vào vai tài xế xe ôm công nghệ. Nhịp tung hứng giữa anh tài xế và người đối diện tạo nên nét hài cho cảnh phim.", "en": "Tung plays a motorbike taxi driver caught up in a street argument. The comedy comes from the rhythm of the back-and-forth between the two men."},
+      logline: {"vi":"Một anh xe ôm đứng ra giải quyết rắc rối cho một bác lớn tuổi mắc hội chứng Down.","en":"A motorbike taxi driver helps an older man with Down syndrome out of a difficult situation."},
       director: "Ngô Minh", production: "", watchUrl: "",
       frames: [
         { src: "assets/frames/trontim-01.jpg", label: { vi: "Giữa phố", en: "Street Clash" } },
@@ -93,13 +93,21 @@ window.PORTFOLIO_DATA = {
       ]
     },
     {
-      id: "khop-can",
+      id: "kid", mode: "comedy",
+      title: { vi: "K.I.D", en: "K.I.D" },
+      role: { vi: "Tuấn", en: "Tuấn" },
+      billing: "", typeTag: { vi: "Phim ngắn", en: "Short film" },
+      logline: { vi: "Từ tỉnh lên thành phố, Tuấn bị lừa và phải tìm cách mưu sinh giữa chốn đất chật người đông.", en: "After being scammed on arrival, Tuấn has to find a way to make a living in the crowded city." },
+      year: "", director: "", production: "", watchUrl: "", frames: []
+    },
+    {
+      id: "khop-can", mode: "villain",
       year: "2026",
       title: { vi: "Khớp cắn", en: "Bite Alignment (Khớp cắn)" },
       role: { vi: "Khắc", en: "Khắc" },
       billing: { vi: "Vai chính", en: "Lead" },
       typeTag: {"vi": "Kinh dị", "en": "Horror"},
-      logline: {"vi": "Khắc là một nha sĩ có khiếm khuyết ở hàm mặt. Khao khát có một nụ cười lành lặn để hòa nhập dần trở thành nỗi ám ảnh. Trong vai Khắc, Tùng để sự bất an lộ ra qua ánh mắt và nụ cười gượng.", "en": "\"Khắc\" is a dentist with a facial and jaw condition. His longing for a complete smile and a sense of belonging turns into an obsession. Tung lets the unease show in Khắc’s eyes and his strained smile."},
+      logline: {"vi":"Khắc là một nha sĩ có hàm răng khác thường và một quá khứ đen tối. Những chiếc răng trở thành nỗi ám ảnh của anh.","en":"Khắc is a dentist with an unusual smile, a dark past and an obsession with teeth."},
       director: "Trần Đức Minh Quân", production: "", watchUrl: "",
       frames: [
         { src: "assets/frames/khopcan-khac-01.jpg", label: { vi: "Soi dụng cụ", en: "Tool Prep" } },
@@ -110,13 +118,13 @@ window.PORTFOLIO_DATA = {
       ]
     },
     {
-      id: "tranh-suong",
+      id: "tranh-suong", mode: "villain",
       year: "2026",
       title: { vi: "Tranh Sương", en: "Mist Painting (Tranh Sương)" },
       role: { vi: "Thành", en: "Thành" },
       billing: { vi: "Vai chính", en: "Lead" },
       typeTag: {"vi": "Tâm lý gia đình", "en": "Family drama"},
-      logline: {"vi": "Sau cái chết của em gái, Thành sống trong day dứt và những cơn ảo giác. Tùng vào vai người anh ở tuổi thiếu niên, một nhân vật ít lời phải đối diện với cảm giác có lỗi.", "en": "Haunted by his younger sister’s death, \"Thành\" retreats into silence as hallucinations take hold. Tung plays the teenage brother struggling to live with his guilt."},
+      logline: {"vi":"Sau cái chết của em gái, Thành sống trong day dứt và những cơn ảo giác. Anh trở thành họa sĩ, hết lần này đến lần khác phác họa chân dung em.","en":"Haunted by guilt and hallucinations after his younger sister’s death, Thành turns to painting, sketching her portrait again and again."},
       director: "Vũ Thái Tuân", production: "", watchUrl: "",
       frames: [] // Pending film stills
     }
@@ -133,7 +141,6 @@ window.PORTFOLIO_DATA = {
     items: [
       { tag: "SKIT", name: "Khăn Ohyeah", url: "https://www.youtube.com/watch?v=0ZuS7FWX6VY" },
       { tag: "SKIT", name: "Cho Em Làm Lại Lần Này Nữa Thôi", url: "https://www.youtube.com/watch?v=1F5PX0ucx8w" },
-      { tag: "SKIT", name: "NPC of Genesis", url: "https://www.youtube.com/watch?v=ljU6CN5BQMg" },
       { tag: "GUIDE", name: "Cách Trị Đầu Gấu", url: "https://www.youtube.com/watch?v=2MX6m9Ey8BU" },
       { tag: "RANT", name: "Rant Topics - Đánh rắm", url: "https://www.youtube.com/watch?v=eeFIJOG5v5c" },
       { tag: "RANT", name: "Rant Topics - Hạn chế trẻ nhỏ", url: "https://www.youtube.com/watch?v=Npweq1a8lS8" },
@@ -143,7 +150,7 @@ window.PORTFOLIO_DATA = {
   },
 
   stats: [
-    { label: {"vi": "Tuổi vào vai", "en": "Playing age"}, value: {"vi": "14–30", "en": "14–30"} },
+    { label: {"vi": "Tuổi vào vai", "en": "Playing age"}, value: {"vi": "18–28", "en": "18–28"} },
     { label: {"vi": "Năm sinh", "en": "Born"}, value: {"vi": "2003", "en": "2003"} },
     { label: {"vi": "Chiều cao", "en": "Height"}, value: {"vi": "180 cm", "en": "180 cm"} },
     { label: {"vi": "Cân nặng", "en": "Weight"}, value: {"vi": "57 kg", "en": "57 kg"} },
@@ -195,10 +202,10 @@ window.PORTFOLIO_DATA = {
         peaks: [4, 11, 18, 17, 4, 5, 17, 19, 20, 20, 9, 4, 21, 19, 14, 4, 4, 9, 22, 20, 14, 4, 4, 9, 21, 23, 11, 4, 20, 20, 5, 3, 23, 24, 21, 6, 5, 5, 6, 13, 19, 40, 11, 4, 3, 3, 3, 3, 6, 38, 37, 15, 3, 3, 21, 10, 4, 4, 20, 13, 23, 15, 4, 17, 17, 21, 13, 3, 10, 18, 10, 3]
       },
     ],
-    sportIcons: ["⚽", "🏸", "🏀", "🏊", "🏓"],
+    sportIcons: ["⚽", "🏸", "🏀", "🏊", "🏓", "\u{1F3C3}"],
     sports: {
-      vi: ["Bóng đá", "Cầu lông", "Bóng rổ", "Bơi lội", "Bóng bàn"],
-      en: ["Football", "Badminton", "Basketball", "Swimming", "Table Tennis"]
+      vi: ["Bóng đá", "Cầu lông", "Bóng rổ", "Bơi lội", "Bóng bàn", "Chạy bộ"],
+      en: ["Football", "Badminton", "Basketball", "Swimming", "Table Tennis", "Running"]
     }
   },
 
@@ -215,7 +222,7 @@ window.PORTFOLIO_DATA = {
       flipToComedy: "Lật đồng xu sang chế độ Tưng tửng",
       flipToVillain: "Lật đồng xu sang chế độ Phản diện ngầm",
       specsTitle: "Về Tùng",
-      aboutStart: "Tôi là Trần Hoàng Tùng, diễn viên tự do tại Hà Nội. Tháng 6/2026, tôi bắt đầu bước chân vào con đường này. Chỉ có 2 từ diễn tả cho cái nghề này: \“hứng thú\”.",
+      aboutStart: "Tháng 6/2026 là thời điểm tôi bước chân vào con đường đầy thú vị này.",
       aboutRoles: "Tôi thích những nhân vật khiến tôi và cũng như người xem khi thấy trên màn ảnh trong vài giây đầu tiên là nhân vật này thực sự có vai trò gì. Có khi là kẻ bình thường vô hại. Có khi lại là một kẻ tâm thần trong hình hài ngây thơ. Tôi muốn phát triển cả hai kiểu vai phần sáng và phần tối ấy trong mình.",
       portraitCaption: "Chính diện  /  Góc nghiêng",
       portraitAlt: "Trần Hoàng Tùng nhìn thẳng và nghiêng sang phải",
@@ -237,7 +244,7 @@ window.PORTFOLIO_DATA = {
       listenLink: "Nghe thử giọng",
       slateReady: "● SẴN SÀNG ON-SET",
       reelEyebrow: "VIDEO & SELF-TAPE",
-      reelTitle: "Máy chạy. Tùng bật mode.",
+      reelTitle: "Hiện trường trật tự. Máy chạy. Tùng ơiiiii!",
       showreelName: "Showreel tổng hợp",
       showreelSub: "Trích cảnh từ các vai diễn của Trần Hoàng Tùng.",
       introName: "Self-tape tự giới thiệu",
@@ -263,7 +270,7 @@ window.PORTFOLIO_DATA = {
       flipToComedy: "Flip the coin for comedy",
       flipToVillain: "Flip the coin for the quiet antagonist",
       specsTitle: "About me",
-      aboutStart: "I’m Tung Tran, a freelance actor based in Hanoi. I started out shooting my own comedy sketches for YouTube and began acting in short films in June 2026.",
+      aboutStart: "I began my acting journey in June 2026.",
       aboutRoles: "I love the moment when you need an extra second to work out what a character is thinking. That’s what draws me to both comedy and quietly menacing roles in shorts and feature films.",
       portraitCaption: "Front  /  Profile",
       portraitAlt: "Tran Hoang Tung, front view and right profile",
@@ -285,7 +292,7 @@ window.PORTFOLIO_DATA = {
       listenLink: "Listen to voice samples",
       slateReady: "● AVAILABLE NOW",
       reelEyebrow: "REELS & SELF-TAPE",
-      reelTitle: "Camera on. Tung: locked in.",
+      reelTitle: "Quiet on set. Rolling. Tuuung!",
       showreelName: "Acting Showreel",
       showreelSub: "Selected scenes featuring Tran Hoang Tung.",
       introName: "Self-tape introduction",
