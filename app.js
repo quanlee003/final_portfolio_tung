@@ -847,7 +847,7 @@
       video.controls = true;
       video.playsInline = true;
       video.preload = "metadata";
-      if (slotId === "showreel-slot") video.poster = "assets/video/tung-poster-v2.jpg";
+      if (slotId === "showreel-slot") video.poster = "assets/video/tung-poster-v3.jpg";
       video.src = url;
       video.setAttribute("aria-label", title);
       slot.replaceChildren(video);
